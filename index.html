@@ -4,82 +4,155 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DIY 聖誕樹 教學簡報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0b241a;overflow:hidden;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Heiti TC',sans-serif}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#123B2A}
-.sl{position:absolute;inset:0;padding:128px;display:none;flex-direction:column;justify-content:center;gap:48px;opacity:0}
-.sl.on{display:flex;animation:in .35s ease forwards}
+html,body{margin:0;height:100%;background:#2A2A28;overflow:hidden}
+:root{--paper:#F4F2EC;--paper2:#ECE9E2;--ink:#333333;--ink2:#6B6B6B;--ink3:#9A9690;--rule:#D8D6D0;--acc:#9B2D30;
+ --serif:'Noto Serif TC','Source Han Serif TC','Songti TC','PMingLiU',Georgia,serif;
+ --sans:'Noto Sans TC','PingFang TC','Microsoft JhengHei',Arial,sans-serif;
+ --mono:Consolas,'Courier New',monospace}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background-color:var(--paper);
+ background-image:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .27  0 0 0 .55 0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='.16'/></svg>"),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><g stroke='%23B8B2A6' stroke-width='.6' fill='none' opacity='.35'><path d='M20 80 q60 -8 120 4'/><path d='M300 40 q40 10 90 -2'/><path d='M120 300 q70 6 140 -6'/><path d='M420 380 q50 -10 110 6'/><path d='M60 500 q40 8 100 -4'/><path d='M330 540 q60 -6 120 8'/><path d='M480 160 q30 8 70 -2'/></g></svg>");font-family:var(--sans);color:var(--ink)}
+.sl{position:absolute;inset:0;padding:200px 160px 140px;display:none;flex-direction:column;opacity:0;background:transparent}
+.sl.on{display:flex;animation:in .5s ease forwards}
 @keyframes in{from{opacity:0}to{opacity:1}}
-.light{background:#F7F1E5;color:#123B2A}
-.dark{background:#123B2A;color:#F7F1E5}
-.step{flex-direction:row;align-items:center;gap:96px}
-.txt{flex:1;display:flex;flex-direction:column;gap:32px}
-.sl h1{font-size:128px;line-height:1.1;margin:0;font-weight:800}
-.sl h2{font-size:72px;line-height:1.2;margin:0;font-weight:800}
-.sl h3{font-size:40px;line-height:1.25;margin:0;font-weight:700}
-.eyebrow{font-size:32px;font-weight:700;letter-spacing:.12em;color:#B93A2E;margin:0}
-.dark .eyebrow{color:#E9B949}
-.badge{align-self:flex-start;background:#B93A2E;color:#F7F1E5;padding:8px 32px;border-radius:999px;font-size:32px;font-weight:700;margin:0}
-.dark .badge{background:#E9B949;color:#123B2A}
-.lead{font-size:40px;line-height:1.5;margin:0;color:#46564D}
-.dark .lead{color:#D8E3DA}
-.tip{background:#EADFC8;color:#123B2A;border-left:8px solid #B93A2E;padding:24px 32px;font-size:32px;line-height:1.5;margin:0;border-radius:0 12px 12px 0}
-.shot{object-fit:cover;border-radius:20px;box-shadow:0 12px 32px rgba(18,59,42,.25);display:block}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.card{background:#EADFC8;color:#123B2A;border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:8px}
-.card .n{font-size:32px;font-weight:800;color:#B93A2E;margin:0}
-.card .d{font-size:32px;line-height:1.4;margin:0;color:#46564D}
-.row2{display:flex;flex-direction:row;gap:64px}
-.cap{display:flex;flex-direction:column;gap:16px}
-.cover-photo{position:absolute;right:0;top:0;width:880px;height:1080px;object-fit:cover}
-.w1000{width:1000px;height:562px}.p464{width:464px;height:824px}.w800{width:800px;height:450px}
-.vid{position:relative;width:1000px;height:562px}
-.vid video{width:1000px;height:562px;border-radius:20px;box-shadow:0 12px 32px rgba(18,59,42,.25);background:#000;object-fit:cover;display:block}
 
-/* slide 2 christmas */
-.xmas{background:radial-gradient(ellipse at 30% 40%,#A3262A 0%,#7A1519 55%,#5C0F13 100%);color:#FFF6E6;padding-top:168px}
-.xmas .eyebrow{color:#F4C542;letter-spacing:.2em}
-.xmas h2{color:#FFF6E6;text-shadow:0 4px 18px rgba(0,0,0,.35)}
-.xmas .lead{color:#F6DCCB}
-.xmas .merry{margin:8px 0 0;font:italic 700 64px/1.1 'Brush Script MT','Segoe Script','Snell Roundhand',cursive;color:#F4C542;text-shadow:0 2px 12px rgba(0,0,0,.3)}
-.xmas .frame{position:relative;flex:none;width:576px;height:768px;padding:18px;background:#FFF6E6;border-radius:12px;box-shadow:0 0 0 6px #D4A62A,0 24px 60px rgba(0,0,0,.45);transform:rotate(2.5deg)}
-.xmas .frame img{width:540px;height:732px;object-fit:cover;border-radius:6px;display:block}
-.xmas .bow{position:absolute;top:-34px;left:50%;width:120px;height:60px;margin-left:-60px;background:
- radial-gradient(circle at 50% 55%,#F4C542 0 14px,transparent 15px),
- radial-gradient(ellipse 34px 26px at 24% 55%,#C8202B 0 98%,transparent 100%),
- radial-gradient(ellipse 34px 26px at 76% 55%,#C8202B 0 98%,transparent 100%)}
-.xmas .lights{position:absolute;left:0;top:0;width:1920px;height:120px}
-.xmas .lights circle{animation:tw 1.8s ease-in-out infinite alternate}
-@keyframes tw{from{opacity:1;filter:drop-shadow(0 0 10px currentColor)}to{opacity:.45}}
-.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.snow i{position:absolute;top:-20px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
-@keyframes fall{from{transform:translate(0,-20px)}50%{transform:translate(30px,540px)}to{transform:translate(-10px,1120px)}}
-@media (prefers-reduced-motion:reduce){.snow i,.xmas .lights circle{animation:none}.snow{display:none}}
+/* type */
+.sl h1{font-family:var(--serif);font-weight:700;font-size:136px;line-height:1.1;margin:0;color:var(--ink)}
+.sl h2{font-family:var(--serif);font-weight:700;font-size:68px;line-height:1.3;margin:0;color:var(--ink)}
+.sl h3{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1.3;margin:0;color:var(--ink)}
+.lead{font-size:34px;line-height:1.7;color:var(--ink);margin:0}
+.mono{font-family:var(--mono);font-size:24px;letter-spacing:.14em;color:var(--ink2);margin:0;display:flex;align-items:center;gap:14px}
+.star{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.6;flex:none}
+.label{position:absolute;left:160px;top:96px;margin:0;font-family:var(--mono);font-size:24px;letter-spacing:.16em;color:var(--ink2);display:flex;align-items:center;gap:14px}
+.label::after{content:"";width:64px;height:2px;background:var(--acc);margin-left:10px}
+h2.top{margin-bottom:56px}
 
-/* ===== festive theme (whole deck) ===== */
-.light{background:radial-gradient(ellipse at 30% 40%,#A3262A 0%,#7A1519 60%,#5C0F13 100%);color:#FFF6E6}
-.dark{background:radial-gradient(ellipse at 30% 40%,#1F6B45 0%,#134A30 60%,#0C3322 100%);color:#FFF6E6}
-.sl{padding-top:168px}
-.sl h1,.sl h2{color:#FFF6E6;text-shadow:0 4px 18px rgba(0,0,0,.35)}
-.eyebrow,.dark .eyebrow{color:#F4C542;letter-spacing:.18em}
-.lead{color:#F6DCCB}.dark .lead{color:#D9EBDD}
-.badge,.dark .badge{background:#F4C542;color:#6B1216;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.tip{background:#FFF6E6;color:#4A1A14;border-left:8px solid #D4A62A;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.card{background:#FFF6E6;color:#3A1C14;border:3px solid #D4A62A;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.card .n{color:#B3202A}.card .d{color:#6B4A3A}
-.dark .card{color:#123B2A}
-.shot{border:14px solid #FFF6E6;box-shadow:0 0 0 5px #D4A62A,0 20px 50px rgba(0,0,0,.45);border-radius:10px}
-.vid video{border:14px solid #FFF6E6;box-shadow:0 0 0 5px #D4A62A,0 20px 50px rgba(0,0,0,.45);border-radius:10px}
-.cap h3{color:#FFF6E6}
-.merry{margin:8px 0 0;font:italic 700 64px/1.2 'Brush Script MT','Segoe Script','Snell Roundhand',cursive;color:#F4C542;text-shadow:0 2px 12px rgba(0,0,0,.3)}
-.cover-photo{border-left:8px solid #D4A62A}
-#deco{position:absolute;inset:0;pointer-events:none;z-index:5}
-#deco .lights{position:absolute;left:0;top:0;width:1920px;height:120px}
-#deco .lights circle{animation:tw 1.8s ease-in-out infinite alternate}
-#deco .snow{position:absolute;inset:0;overflow:hidden}
-#deco .snow i{position:absolute;top:-20px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
-@media (prefers-reduced-motion:reduce){#deco .snow{display:none}#deco .lights circle{animation:none}}
+/* footer */
+.foot{position:absolute;left:160px;right:160px;bottom:56px;border-top:1px solid var(--rule);padding-top:18px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:24px;letter-spacing:.12em;color:var(--ink3)}
+
+/* frames */
+.frame{margin:0;padding:22px 22px 0;background:#FBFAF7;border:1px solid var(--rule);flex:none}
+.frame img,.frame video{display:block;object-fit:cover;background:#ddd}
+.frame figcaption{font-family:var(--mono);font-size:24px;letter-spacing:.06em;color:var(--ink2);padding:16px 2px 18px;border-top:1px solid var(--rule);margin-top:22px}
+
+/* two-column step */
+.two{display:flex;align-items:center;justify-content:space-between;gap:96px;flex:1}
+.col-txt{flex:1;display:flex;flex-direction:column;gap:28px;max-width:640px}
+.two.port .col-txt{max-width:900px}
+.col-txt.wide{max-width:900px}
+.bignum{font-family:var(--serif);font-weight:500;font-size:150px;line-height:1;color:var(--acc);opacity:.9}
+.bignum.sm{font-size:96px}
+.note{margin:0;font-size:30px;line-height:1.6;color:var(--ink2);border-left:2px solid var(--acc);padding:4px 0 4px 26px}
+.callout{margin:12px 0 0;font-family:var(--serif);font-style:italic;font-size:44px;color:var(--acc);border-top:1px solid var(--rule);padding-top:24px;width:420px}
+
+/* cover */
+.edge-right{position:absolute;right:0;top:0;width:820px;height:1080px;object-fit:cover}
+.edge-right.half{width:900px}
+.cover-txt{position:relative;display:flex;flex-direction:column;gap:56px;justify-content:center;flex:1;max-width:860px}
+.vrule-wrap{display:flex;gap:40px;align-items:stretch}
+.vrule{width:3px;background:var(--acc);flex:none}
+.sub{font-size:36px;line-height:1.6;color:var(--ink2);margin:24px 0 0}
+.merry{margin:0;font-family:var(--serif);font-style:italic;font-size:48px;color:var(--acc)}
+.flake{position:absolute;fill:var(--acc);stroke:var(--acc);stroke-width:1.2;stroke-linecap:round;opacity:.14}
+.flake circle{stroke:none}
+.f-cover{width:300px;height:300px;left:760px;top:110px}
+.f-close{width:260px;height:260px;left:820px;top:640px}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.g-goal{right:60px;top:120px;width:900px;height:900px;background:radial-gradient(circle,rgba(170,111,95,.14),rgba(170,111,95,0) 65%)}
+.g-close{left:-200px;top:100px;width:1100px;height:900px;background:radial-gradient(circle,rgba(170,111,95,.12),rgba(170,111,95,0) 65%)}
+
+/* materials matrix */
+.matrix{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink3)}
+.cell{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:26px 36px 26px 0;display:grid;grid-template-columns:72px 1fr;column-gap:8px;row-gap:6px;align-items:baseline}
+.cell:nth-child(3n){border-right:none}
+.cell:not(:nth-child(3n+1)){padding-left:36px}
+.cell .idx{font-family:var(--mono);font-size:24px;color:var(--acc);grid-row:span 2}
+.cell p{margin:0;font-size:28px;color:var(--ink2);grid-column:2}
+
+/* process thread */
+.thread{position:relative;display:flex;margin-top:60px}
+.thread .line{position:absolute;left:0;right:0;top:64px;height:1px;background:var(--ink3)}
+.node{flex:1;display:flex;flex-direction:column;align-items:center;gap:18px;position:relative}
+.node .num{font-family:var(--mono);font-size:24px;color:var(--ink2);height:34px}
+.node .dot{width:18px;height:18px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.node.last .dot{background:var(--acc);border-color:var(--acc)}
+.node.last .num{color:var(--acc)}
+.node .nm{font-family:var(--serif);font-size:30px;line-height:1.3;width:60px;text-align:center;writing-mode:vertical-rl;height:220px;letter-spacing:.12em}
+.groups{display:flex;gap:24px;margin-top:40px}
+.groups div{position:relative;border-top:1px solid var(--ink3);padding-top:16px;text-align:center;font-family:var(--mono);font-size:24px;letter-spacing:.2em;color:var(--ink2)}
+.groups span{position:absolute;left:0;top:-6px;width:40px;height:2px;background:var(--acc)}
+
+/* step 8 pair */
+.head-row{display:flex;align-items:baseline;gap:36px;margin-bottom:40px}
+.pair{display:flex;gap:64px;align-items:flex-start}
+.pair .off{margin-top:48px}
+
+/* assembly */
+.acols{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink3);margin-top:12px}
+.acol{padding:40px 48px 40px 0;display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--rule)}
+.acol:not(:first-child){padding-left:48px}
+.acol:last-child{border-right:none}
+.acol .acc{color:var(--acc)}
+.acol p:last-child{margin:0;font-size:30px;line-height:1.65;color:var(--ink2)}
+
+/* closing */
+.close-txt{position:relative;display:flex;flex-direction:column;gap:36px;justify-content:center;flex:1;max-width:800px}
+h1.c{font-size:120px}
+.peace{margin:12px 0 0;font-family:var(--serif);font-size:54px;color:var(--acc);border-top:1px solid var(--rule);padding-top:32px;letter-spacing:.12em}
+
+#prog{background:#9B2D30 !important;height:3px !important}
+
+/* ===== Christmas decorations (washi) ===== */
+.holly{width:34px;height:24px;flex:none}
+.holly .lf{fill:#5E7A55}.holly .b{fill:#9B2D30}
+.fmid{display:flex;align-items:center;gap:12px}
+.ic{width:28px;height:28px;fill:none;stroke:#9B2D30;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.aic{width:72px;height:72px;fill:none;stroke:#9B2D30;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+.wreath{position:absolute;opacity:.95}
+.w-cover{width:280px;height:280px;left:790px;top:620px}
+.w-close{width:240px;height:240px;left:800px;top:120px}
+#deco2{position:absolute;inset:0;pointer-events:none}
+#mobile{position:absolute;right:120px;top:0;width:540px;height:240px}
+#deco2.left #mobile{right:auto;left:240px;width:450px;height:200px}
+#mobile .sw{animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.snow2{position:absolute;inset:0;overflow:hidden}
+.snow2 i{position:absolute;top:-20px;border-radius:50%;background:#A9B3C4;opacity:.45;animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,-20px)}50%{transform:translate(28px,540px)}to{transform:translate(-8px,1120px)}}
+@media (prefers-reduced-motion:reduce){#mobile .sw,.snow2 i{animation:none}.snow2{display:none}}
+#lights2{position:absolute;left:0;top:0;width:1920px;height:60px}
+#lights2 circle{animation:tw2 2.2s ease-in-out infinite alternate}
+@keyframes tw2{from{opacity:1}to{opacity:.35}}
+#mobile{right:100px;top:24px;width:680px;height:302px}
+#deco2.left #mobile{left:200px;width:560px;height:249px}
+@media (prefers-reduced-motion:reduce){#lights2 circle{animation:none}}
+section[data-mob="left"] .foot{right:auto;width:820px}
+.w-cover{top:690px}
+
+/* ===== red / green backgrounds ===== */
+#stage[data-bg="red"]{background-color:#7A1519;--ink:#FFF6E6;--ink2:#F2D8C9;--ink3:#D9A79B;--rule:rgba(255,246,230,.3);--acc:#F4C542}
+#stage[data-bg="green"]{background-color:#134A30;--ink:#FFF6E6;--ink2:#D3E6D8;--ink3:#9FC2AC;--rule:rgba(255,246,230,.28);--acc:#F4C542}
+#stage[data-bg]::before{content:"";position:absolute;inset:0;pointer-events:none}
+#stage[data-bg="red"]::before{background:radial-gradient(ellipse at 30% 40%,rgba(180,48,52,.55),rgba(92,15,19,.6) 100%)}
+#stage[data-bg="green"]::before{background:radial-gradient(ellipse at 30% 40%,rgba(40,124,80,.5),rgba(10,45,30,.6) 100%)}
+#stage{transition:background-color .4s}
+.sl h1,.sl h2,.sl h3{color:var(--ink)}
+.frame{background:#FBFAF7;border:1px solid #D4A62A;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.frame figcaption{color:#6B6B6B;border-top-color:#D8D6D0}
+.node .dot{background:transparent}
+.node.last .dot{background:var(--acc);border-color:var(--acc)}
+.ic,.aic{stroke:var(--acc)}
+.snow2 i{background:#FFFFFF;opacity:.55}
+#mobile circle{stroke:#F4C542;stroke-width:1.5}
+#lights2 path,#mobile line{stroke:rgba(255,246,230,.55)}
+.edge-right{border-left:6px solid #D4A62A}
+.holly .lf{fill:#8DB27E}
+
 /* controls */
 #bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.55);color:#fff;padding:6px 10px;border-radius:999px;font:500 15px/1 system-ui,'Microsoft JhengHei',sans-serif;opacity:0;transition:opacity .25s;z-index:10}
 body.ui #bar{opacity:1}
@@ -91,139 +164,227 @@ body.ui #bar{opacity:1}
 body.shownotes #notes{display:block}
 #help{position:fixed;right:14px;top:12px;color:#fff;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:12px;font:14px/1.5 system-ui,'Microsoft JhengHei',sans-serif;opacity:0;transition:opacity .25s;z-index:10;pointer-events:none}
 body.ui #help{opacity:.9}
+
 </style>
 </head>
 <body>
 <div id="prog"></div>
 <div id="stage">
 
-<section class="sl dark" data-notes="大家好,歡迎來到今天的聖誕手作。今天我們會用油土、紙卡和牙籤,完成一棵可以放在桌上的小聖誕樹。整個流程分成十個步驟,跟著我慢慢做就可以了。">
-<img class="cover-photo" src="assets/cover.jpg" alt="四棵完成的油土聖誕樹,站在 HBC 底座上">
-<div class="txt" style="width:800px;flex:none">
-<p class="eyebrow">★ HBC 聖誕手作活動 ★</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2l3 5h-2l4 6h-3l4 6H6l4-6H7l4-6H9z"/><path d="M12 19v3"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12"/><rect x="2" y="6" width="20" height="4"/><path d="M12 6v15"/><path d="M12 6c-2-4-7-4-6-1 1 2 6 1 6 1zm0 0c2-4 7-4 6-1-1 2-6 1-6 1z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/><path d="M12 3v2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17l-5.9 3.4 1.4-6.6-5-4.5 6.7-.7z"/></symbol>
+<symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></symbol>
+<symbol id="i-candy" viewBox="0 0 24 24"><path d="M9 22V8a4 4 0 0 1 8 0v1"/><path d="M9 12l4-2M9 16l4-2M9 20l4-2"/></symbol>
+<symbol id="i-stocking" viewBox="0 0 24 24"><path d="M8 2h8v4H8z"/><path d="M8 6v9l-4 3a2.5 2.5 0 0 0 3 4l6-4a3 3 0 0 0 1-2V6"/></symbol>
+<symbol id="i-candle" viewBox="0 0 24 24"><rect x="8" y="10" width="8" height="12"/><path d="M12 10V7"/><path d="M12 2c2 2 2 4 0 5-2-1-2-3 0-5z"/></symbol>
+<symbol id="i-ornament" viewBox="0 0 24 24"><circle cx="12" cy="15" r="7"/><rect x="10" y="5" width="4" height="3"/><path d="M12 5V2M5.5 13h13"/></symbol>
+</defs></svg>
+<div id="deco2" aria-hidden="true"><div class="snow2"><i style="left:32%;animation-delay:-8.3s;animation-duration:13.0s;width:6px;height:6px"></i><i style="left:79%;animation-delay:-6.6s;animation-duration:16.6s;width:8px;height:8px"></i><i style="left:79%;animation-delay:-0.2s;animation-duration:18.7s;width:5px;height:5px"></i><i style="left:35%;animation-delay:-7.7s;animation-duration:13.5s;width:7px;height:7px"></i><i style="left:93%;animation-delay:-6.6s;animation-duration:18.7s;width:9px;height:9px"></i><i style="left:62%;animation-delay:-5.6s;animation-duration:18.9s;width:6px;height:6px"></i><i style="left:31%;animation-delay:-8.9s;animation-duration:18.9s;width:8px;height:8px"></i><i style="left:68%;animation-delay:-5.5s;animation-duration:12.1s;width:5px;height:5px"></i><i style="left:10%;animation-delay:-2.2s;animation-duration:19.7s;width:7px;height:7px"></i><i style="left:7%;animation-delay:-4.2s;animation-duration:12.2s;width:6px;height:6px"></i><i style="left:36%;animation-delay:-6.6s;animation-duration:17.8s;width:9px;height:9px"></i><i style="left:51%;animation-delay:-10.0s;animation-duration:19.4s;width:5px;height:5px"></i><i style="left:52%;animation-delay:-10.2s;animation-duration:16.6s;width:8px;height:8px"></i><i style="left:19%;animation-delay:-12.3s;animation-duration:12.8s;width:6px;height:6px"></i><i style="left:19%;animation-delay:-6.9s;animation-duration:14.1s;width:7px;height:7px"></i><i style="left:88%;animation-delay:-6.1s;animation-duration:17.0s;width:5px;height:5px"></i><i style="left:40%;animation-delay:-5.9s;animation-duration:18.7s;width:8px;height:8px"></i><i style="left:75%;animation-delay:-4.9s;animation-duration:16.7s;width:6px;height:6px"></i></div><svg id="lights2" viewBox="0 0 1920 60" aria-hidden="true"><path d="M0,14 Q-20,40 20,18 Q60,14 100,32 Q140,40 180,18 Q220,14 260,32 Q300,40 340,18 Q380,14 420,32 Q460,40 500,18 Q540,14 580,32 Q620,40 660,18 Q700,14 740,32 Q780,40 820,18 Q860,14 900,32 Q940,40 980,18 Q1020,14 1060,32 Q1100,40 1140,18 Q1180,14 1220,32 Q1260,40 1300,18 Q1340,14 1380,32 Q1420,40 1460,18 Q1500,14 1540,32 Q1580,40 1620,18 Q1660,14 1700,32 Q1740,40 1780,18 Q1820,14 1860,32 Q1900,40 1940,18" fill="none" stroke="#A9A49A" stroke-width="1.2"/><circle cx="20" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:0.0s"/><circle cx="100" cy="41" r="6.5" fill="#9B2D30" style="animation-delay:0.4s"/><circle cx="180" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:0.8s"/><circle cx="260" cy="41" r="6.5" fill="#5E7A55" style="animation-delay:1.2000000000000002s"/><circle cx="340" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:1.6s"/><circle cx="420" cy="41" r="6.5" fill="#9B2D30" style="animation-delay:2.0s"/><circle cx="500" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:0.0s"/><circle cx="580" cy="41" r="6.5" fill="#5E7A55" style="animation-delay:0.4s"/><circle cx="660" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:0.8s"/><circle cx="740" cy="41" r="6.5" fill="#9B2D30" style="animation-delay:1.2000000000000002s"/><circle cx="820" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:1.6s"/><circle cx="900" cy="41" r="6.5" fill="#5E7A55" style="animation-delay:2.0s"/><circle cx="980" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:0.0s"/><circle cx="1060" cy="41" r="6.5" fill="#9B2D30" style="animation-delay:0.4s"/><circle cx="1140" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:0.8s"/><circle cx="1220" cy="41" r="6.5" fill="#5E7A55" style="animation-delay:1.2000000000000002s"/><circle cx="1300" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:1.6s"/><circle cx="1380" cy="41" r="6.5" fill="#9B2D30" style="animation-delay:2.0s"/><circle cx="1460" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:0.0s"/><circle cx="1540" cy="41" r="6.5" fill="#5E7A55" style="animation-delay:0.4s"/><circle cx="1620" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:0.8s"/><circle cx="1700" cy="41" r="6.5" fill="#9B2D30" style="animation-delay:1.2000000000000002s"/><circle cx="1780" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:1.6s"/><circle cx="1860" cy="41" r="6.5" fill="#5E7A55" style="animation-delay:2.0s"/><circle cx="1940" cy="27" r="6.5" fill="#E2B04A" style="animation-delay:0.0s"/></svg><svg id="mobile" viewBox="0 0 540 240" aria-hidden="true"><g class="sw" style="transform-origin:30px 0;animation-delay:0.0s;animation-duration:4s"><line x1="30" y1="0" x2="30" y2="90" stroke="#A9A49A" stroke-width="1.2"/><rect x="25" y="90" width="10" height="7" fill="#B8933A"/><circle cx="30" cy="118" r="22" fill="#9B2D30"/><path d="M18 108 a14 14 0 0 1 9 -6" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 118 h44" stroke="#F4F2EC" stroke-opacity=".35" stroke-width="2"/></g><g class="sw" style="transform-origin:110px 0;animation-delay:-0.7s;animation-duration:5s"><line x1="110" y1="0" x2="110" y2="150" stroke="#A9A49A" stroke-width="1.2"/><path transform="translate(90 150) scale(1.67)" d="M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17l-5.9 3.4 1.4-6.6-5-4.5 6.7-.7z" fill="#B8933A"/></g><g class="sw" style="transform-origin:190px 0;animation-delay:-1.4s;animation-duration:6s"><line x1="190" y1="0" x2="190" y2="70" stroke="#A9A49A" stroke-width="1.2"/><path transform="translate(170 70) scale(1.67)" d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z" fill="#5E7A55"/><circle cx="190" cy="106" r="4" fill="#B8933A"/><path d="M180 72 q10 -8 20 0" stroke="#9B2D30" stroke-width="3" fill="none"/></g><g class="sw" style="transform-origin:270px 0;animation-delay:-2.0999999999999996s;animation-duration:4s"><line x1="270" y1="0" x2="270" y2="170" stroke="#A9A49A" stroke-width="1.2"/><rect x="265" y="170" width="10" height="7" fill="#B8933A"/><circle cx="270" cy="198" r="22" fill="#B8933A"/><path d="M258 188 a14 14 0 0 1 9 -6" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M248 198 h44" stroke="#F4F2EC" stroke-opacity=".35" stroke-width="2"/></g><g class="sw" style="transform-origin:350px 0;animation-delay:-2.8s;animation-duration:5s"><line x1="350" y1="0" x2="350" y2="110" stroke="#A9A49A" stroke-width="1.2"/><g transform="translate(330 110) scale(1.67)" stroke="#9B2D30" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></g></g><g class="sw" style="transform-origin:430px 0;animation-delay:-3.5s;animation-duration:6s"><line x1="430" y1="0" x2="430" y2="60" stroke="#A9A49A" stroke-width="1.2"/><rect x="425" y="60" width="10" height="7" fill="#B8933A"/><circle cx="430" cy="88" r="22" fill="#5E7A55"/><path d="M418 78 a14 14 0 0 1 9 -6" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M408 88 h44" stroke="#F4F2EC" stroke-opacity=".35" stroke-width="2"/></g><g class="sw" style="transform-origin:500px 0;animation-delay:-4.199999999999999s;animation-duration:4s"><line x1="500" y1="0" x2="500" y2="135" stroke="#A9A49A" stroke-width="1.2"/><path transform="translate(480 135) scale(1.67)" d="M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17l-5.9 3.4 1.4-6.6-5-4.5 6.7-.7z" fill="#9B2D30"/></g></svg></div>
+
+<section class="sl" data-bg="green" data-mob="left" data-notes="大家好,歡迎來到今天的聖誕手作。今天我們會用油土、紙卡和牙籤,完成一棵可以放在桌上的小聖誕樹。整個流程分成十個步驟,跟著我慢慢做就可以了。">
+<svg class="wreath w-cover" viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="244.0" cy="150.0" rx="22" ry="9" fill="#7F9670" transform="rotate(65 244.0 150.0)"/><ellipse cx="255.3" cy="174.0" rx="22" ry="9" fill="#5E7A55" transform="rotate(128 255.3 174.0)"/><ellipse cx="234.7" cy="190.8" rx="22" ry="9" fill="#5E7A55" transform="rotate(91 234.7 190.8)"/><ellipse cx="234.4" cy="217.3" rx="22" ry="9" fill="#7F9670" transform="rotate(154 234.4 217.3)"/><ellipse cx="208.6" cy="223.5" rx="22" ry="9" fill="#5E7A55" transform="rotate(116 208.6 223.5)"/><ellipse cx="196.9" cy="247.3" rx="22" ry="9" fill="#5E7A55" transform="rotate(179 196.9 247.3)"/><ellipse cx="170.9" cy="241.6" rx="22" ry="9" fill="#7F9670" transform="rotate(142 170.9 241.6)"/><ellipse cx="150.0" cy="258.0" rx="22" ry="9" fill="#5E7A55" transform="rotate(205 150.0 258.0)"/><ellipse cx="129.1" cy="241.6" rx="22" ry="9" fill="#5E7A55" transform="rotate(168 129.1 241.6)"/><ellipse cx="103.1" cy="247.3" rx="22" ry="9" fill="#7F9670" transform="rotate(231 103.1 247.3)"/><ellipse cx="91.4" cy="223.5" rx="22" ry="9" fill="#5E7A55" transform="rotate(194 91.4 223.5)"/><ellipse cx="65.6" cy="217.3" rx="22" ry="9" fill="#5E7A55" transform="rotate(256 65.6 217.3)"/><ellipse cx="65.3" cy="190.8" rx="22" ry="9" fill="#7F9670" transform="rotate(219 65.3 190.8)"/><ellipse cx="44.7" cy="174.0" rx="22" ry="9" fill="#5E7A55" transform="rotate(282 44.7 174.0)"/><ellipse cx="56.0" cy="150.0" rx="22" ry="9" fill="#5E7A55" transform="rotate(245 56.0 150.0)"/><ellipse cx="44.7" cy="126.0" rx="22" ry="9" fill="#7F9670" transform="rotate(308 44.7 126.0)"/><ellipse cx="65.3" cy="109.2" rx="22" ry="9" fill="#5E7A55" transform="rotate(271 65.3 109.2)"/><ellipse cx="65.6" cy="82.7" rx="22" ry="9" fill="#5E7A55" transform="rotate(334 65.6 82.7)"/><ellipse cx="91.4" cy="76.5" rx="22" ry="9" fill="#7F9670" transform="rotate(296 91.4 76.5)"/><ellipse cx="103.1" cy="52.7" rx="22" ry="9" fill="#5E7A55" transform="rotate(359 103.1 52.7)"/><ellipse cx="129.1" cy="58.4" rx="22" ry="9" fill="#5E7A55" transform="rotate(322 129.1 58.4)"/><ellipse cx="150.0" cy="42.0" rx="22" ry="9" fill="#7F9670" transform="rotate(385 150.0 42.0)"/><ellipse cx="170.9" cy="58.4" rx="22" ry="9" fill="#5E7A55" transform="rotate(348 170.9 58.4)"/><ellipse cx="196.9" cy="52.7" rx="22" ry="9" fill="#5E7A55" transform="rotate(411 196.9 52.7)"/><ellipse cx="208.6" cy="76.5" rx="22" ry="9" fill="#7F9670" transform="rotate(374 208.6 76.5)"/><ellipse cx="234.4" cy="82.7" rx="22" ry="9" fill="#5E7A55" transform="rotate(436 234.4 82.7)"/><ellipse cx="234.7" cy="109.2" rx="22" ry="9" fill="#5E7A55" transform="rotate(399 234.7 109.2)"/><ellipse cx="255.3" cy="126.0" rx="22" ry="9" fill="#7F9670" transform="rotate(462 255.3 126.0)"/><circle cx="247.7" cy="185.6" r="7" fill="#9B2D30"/><circle cx="176.9" cy="250.5" r="7" fill="#9B2D30"/><circle cx="83.2" cy="229.7" r="7" fill="#9B2D30"/><circle cx="52.3" cy="114.4" r="7" fill="#9B2D30"/><circle cx="123.1" cy="49.5" r="7" fill="#9B2D30"/><circle cx="229.7" cy="83.2" r="7" fill="#9B2D30"/><path d="M150 236 l-40 -18 4 34z M150 236 l40 -18 -4 34z" fill="#9B2D30"/><path d="M146 240 l-16 50 M154 240 l16 50" stroke="#9B2D30" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="236" r="9" fill="#7A2326"/></svg>
+<img class="edge-right" src="assets/cover.jpg" alt="四棵完成的油土聖誕樹,站在 HBC 底座上">
+<div class="cover-txt">
+<p class="mono"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>HBC CHRISTMAS WORKSHOP / 2026</p>
+<div class="vrule-wrap"><span class="vrule"></span><div>
 <h1>DIY 聖誕樹</h1>
-<p class="lead">油土手作教學,一步一步完成屬於你的聖誕樹</p>
+<p class="sub">油土手作教學,一步一步完成屬於你的聖誕樹</p>
+</div></div>
 <p class="merry">Merry Christmas</p>
 </div>
-</section>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg>COVER</span><span>01 / 17</span></div></section>
 
-<section class="sl xmas step" data-notes="先看看成品:這就是我們今天要完成的作品。綠色葉片一層一層疊起來,點綴彩色小圓珠,頂端是黃色星星,底下是 HBC 底座。每個人的圓珠位置都不一樣,可以自由發揮。">
-<div class="txt">
-<p class="eyebrow">★ 今天的目標 ★</p>
+<section class="sl" data-bg="red" data-notes="先看看成品:這就是我們今天要完成的作品。綠色葉片一層一層疊起來,點綴彩色小圓珠,頂端是黃色星星,底下是 HBC 底座。每個人的圓珠位置都不一樣,可以自由發揮。">
+<div class="glow g-goal"></div>
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>今天的目標 / GOAL</p>
+<div class="two">
+<div class="col-txt wide">
 <h2>完成一棵站在<br>HBC 底座上的聖誕樹</h2>
 <p class="lead">綠色葉片一層一層疊起來,再點綴彩色小圓珠,頂端戴上黃色星星。</p>
-<p class="merry">Merry Christmas</p>
+<p class="callout">Merry Christmas</p>
 </div>
-<div class="frame"><img src="assets/goal-tree.jpg" alt="完成的聖誕樹,頂端黃色星星,底座刻有 HBC"><span class="bow"></span></div>
-</section>
-
-<section class="sl light" data-notes="請大家先確認桌上的材料都有了。如果缺什麼,現在舉手告訴我們。">
-<div><p class="eyebrow">開始之前</p><h2>材料與工具</h2></div>
-<div class="grid3">
-<div class="card"><h3>紙卡</h3><p class="d">印好扇形圖樣</p></div>
-<div class="card"><h3>剪刀</h3><p class="d">沿黑線剪下</p></div>
-<div class="card"><h3>膠帶</h3><p class="d">黏合圓錐</p></div>
-<div class="card"><h3>牙籤</h3><p class="d">當作樹幹</p></div>
-<div class="card"><h3>咖啡色油土</h3><p class="d">固定牙籤在底座</p></div>
-<div class="card"><h3>綠色油土</h3><p class="d">捏成一片片葉子</p></div>
-<div class="card"><h3>黃色輕粘土</h3><p class="d">捏出頂端星星</p></div>
-<div class="card"><h3>彩色小圓珠</h3><p class="d">裝飾樹身</p></div>
-<div class="card"><h3>HBC 底座</h3><p class="d">3D 列印底座</p></div>
+<figure class="frame"><img src="assets/goal-tree.jpg" alt="完成的聖誕樹,頂端黃色星星,底座刻有 HBC" style="width:480px;height:640px"><figcaption>fig. — 今天的完成品</figcaption></figure>
 </div>
-</section>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>GOAL</span><span>02 / 17</span></div></section>
 
-<section class="sl dark" data-notes="整個流程前五步做樹身,接著四步做葉子,第十步把葉子貼上去,最後加上裝飾。">
-<div><p class="eyebrow">製作流程</p><h2>十個步驟,再加上組裝裝飾</h2></div>
-<div class="grid3" style="grid-template-columns:repeat(4,1fr)">
-<div class="card"><p class="n">步驟 1</p><h3>剪下扇形</h3></div>
-<div class="card"><p class="n">步驟 2</p><h3>捲成圓錐</h3></div>
-<div class="card"><p class="n">步驟 3</p><h3>膠帶黏好</h3></div>
-<div class="card"><p class="n">步驟 4</p><h3>黏土塞入</h3></div>
-<div class="card"><p class="n">步驟 5</p><h3>填入底座</h3></div>
-<div class="card"><p class="n">步驟 6</p><h3>搓成長條</h3></div>
-<div class="card"><p class="n">步驟 7</p><h3>切割均等</h3></div>
-<div class="card"><p class="n">步驟 8</p><h3>搓成橢圓</h3></div>
-<div class="card"><p class="n">步驟 9</p><h3>壓出葉子</h3></div>
-<div class="card"><p class="n">步驟 10</p><h3>貼上葉子</h3></div>
-<div class="card"><p class="n">最後</p><h3>組裝與裝飾</h3></div>
+<section class="sl" data-bg="red" data-notes="請大家先確認桌上的材料都有了。如果缺什麼,現在舉手告訴我們。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>開始之前 / MATERIALS</p>
+<h2 class="top">材料與工具</h2>
+<div class="matrix"><div class="cell"><span class="idx">01</span><h3>紙卡</h3><p>印好扇形圖樣</p></div><div class="cell"><span class="idx">02</span><h3>剪刀</h3><p>沿黑線剪下</p></div><div class="cell"><span class="idx">03</span><h3>膠帶</h3><p>黏合圓錐</p></div><div class="cell"><span class="idx">04</span><h3>牙籤</h3><p>當作樹幹</p></div><div class="cell"><span class="idx">05</span><h3>咖啡色油土</h3><p>固定牙籤在底座</p></div><div class="cell"><span class="idx">06</span><h3>綠色油土</h3><p>捏成一片片葉子</p></div><div class="cell"><span class="idx">07</span><h3>黃色輕粘土</h3><p>捏出頂端星星</p></div><div class="cell"><span class="idx">08</span><h3>彩色小圓珠</h3><p>裝飾樹身</p></div><div class="cell"><span class="idx">09</span><h3>HBC 底座</h3><p>3D 列印底座</p></div></div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>MATERIALS</span><span>03 / 17</span></div></section>
+
+<section class="sl" data-bg="green" data-notes="整個流程前五步做樹身,接著四步做葉子,第十步把葉子貼上去,最後加上裝飾。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>製作流程 / PROCESS</p>
+<h2 class="top">十個步驟,再加上組裝裝飾</h2>
+<div class="thread"><div class="line"></div><div class="node"><span class="num">01</span><span class="dot"></span><span class="nm">剪下扇形</span></div><div class="node"><span class="num">02</span><span class="dot"></span><span class="nm">捲成圓錐</span></div><div class="node"><span class="num">03</span><span class="dot"></span><span class="nm">膠帶黏好</span></div><div class="node"><span class="num">04</span><span class="dot"></span><span class="nm">黏土塞入</span></div><div class="node"><span class="num">05</span><span class="dot"></span><span class="nm">填入底座</span></div><div class="node"><span class="num">06</span><span class="dot"></span><span class="nm">搓成長條</span></div><div class="node"><span class="num">07</span><span class="dot"></span><span class="nm">切割均等</span></div><div class="node"><span class="num">08</span><span class="dot"></span><span class="nm">搓成橢圓</span></div><div class="node"><span class="num">09</span><span class="dot"></span><span class="nm">壓出葉子</span></div><div class="node"><span class="num">10</span><span class="dot"></span><span class="nm">貼上葉子</span></div><div class="node last"><span class="num">FIN</span><span class="dot"></span><span class="nm">組裝與裝飾</span></div></div>
+<div class="groups"><div style="flex:5"><span></span>樹身</div><div style="flex:4"><span></span>葉子</div><div style="flex:2"><span></span>完成</div></div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>PROCESS</span><span>04 / 17</span></div></section>
+
+<section class="sl" data-bg="red" data-notes="第一步,請拿出紙卡,沿著黑線把扇形剪下來。剪的時候慢一點,邊緣盡量順。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 01 / 樹身</p>
+<div class="two land">
+<div class="col-txt">
+<span class="bignum">01</span>
+<h2>剪下扇形</h2>
+<p class="lead">沿著黑線,把圖形剪下來。</p>
+<p class="note">剪好的扇形,下一步會捲成圓錐。</p>
 </div>
-</section>
-
-<section class="sl light step" data-notes="第一步,請拿出紙卡,沿著黑線把扇形剪下來。剪的時候慢一點,邊緣盡量順。">
-<div class="txt"><p class="badge">步驟 1</p><h2>剪下扇形</h2><p class="lead">沿著黑線,把圖形剪下來。</p><p class="tip">剪好的扇形,下一步會捲成圓錐。</p></div>
-<img class="shot w1000" src="assets/step1.jpg" alt="紙卡上印有扇形圖樣,沿黑線剪下">
-</section>
-
-<section class="sl light step" data-notes="把扇形捲成圓錐。注意最尖的地方一定要留一個小洞,等一下牙籤要從這裡穿過。">
-<div class="txt"><p class="badge">步驟 2</p><h2>捲成圓錐狀</h2><p class="lead">把扇形捲起來,做成一個圓錐。</p><p class="tip">頂尖要留一個牙籤洞,不要捲到完全封死。</p></div>
-<img class="shot p464" src="assets/step2.jpg" alt="雙手把扇形紙卡捲成圓錐">
-</section>
-
-<section class="sl light step" data-notes="確定圓錐的大小之後,用膠帶沿著接縫貼好。再檢查一次,頂點的小洞還在不在。">
-<div class="txt"><p class="badge">步驟 3</p><h2>調整大小,用膠帶黏好</h2><p class="lead">調整到合適的大小後,用膠帶把圓錐黏牢。</p><p class="tip">頂點預留一個小洞,給牙籤穿過。</p></div>
-<img class="shot p464" src="assets/step3.jpg" alt="用膠帶黏好的圓錐,頂點留有小洞">
-</section>
-
-<section class="sl light step" data-notes="圓錐黏好之後,取一小塊黏土揉軟,塞進圓錐體裡面,讓圓錐可以站穩、也有重量。">
-<div class="txt"><p class="badge">步驟 4</p><h2>黏土揉軟,塞入圓錐</h2><p class="lead">取一塊黏土揉軟,塞入圓錐體中。</p><p class="tip">塞緊一點,圓錐才不會晃動。</p></div>
-<img class="shot p464" src="assets/step3-1.jpg" alt="取一塊黏土揉軟塞入圓錐體中">
-</section>
-
-<section class="sl light step" data-notes="咖啡色油土一定要先揉軟,才好塞進底座。塞滿之後,把牙籤直直插在中間。">
-<div class="txt"><p class="badge">步驟 5</p><h2>咖啡色油土塞進底座</h2><p class="lead">先把咖啡色油土揉軟,再塞進底座。</p><p class="tip">支架是聖誕樹的樹幹。</p></div>
-<img class="shot p464" src="assets/step4.jpg" alt="底座中塞入咖啡色油土並插上支架">
-</section>
-
-<section class="sl dark step" data-notes="接下來要做葉子。先把綠色油土搓成長條,長度大約像照片裡這樣,粗細要均勻。">
-<div class="txt"><p class="badge">步驟 6</p><h2>搓成長條狀</h2><p class="lead">把綠色油土搓成一條長長的圓條。</p><p class="tip">粗細盡量均勻,下一步才好切成一樣大。</p></div>
-<img class="shot w1000" src="assets/step5.jpg" alt="手旁邊放著搓成長條的綠色油土">
-</section>
-
-<section class="sl dark step" data-notes="用手或工具把長條切成小塊,盡量切得一樣大。一棵樹需要很多片葉子,可以一次多切一些。">
-<div class="txt"><p class="badge">步驟 7</p><h2>大小切割至均等</h2><p class="lead">把長條切成一小塊一小塊。</p><p class="tip">每一塊大小一樣,葉子才會整齊好看。</p></div>
-<img class="shot w1000" src="assets/step6.jpg" alt="長條油土旁邊切好的六小塊綠色油土">
-</section>
-
-<section class="sl dark" data-notes="每一小塊先搓成約一公分的圓球,再輕輕搓長,變成橢圓形。每顆大小盡量一致。">
-<div style="display:flex;flex-direction:row;align-items:center;gap:32px"><p class="badge">步驟 8</p><h2>先搓圓球,再搓成橢圓</h2></div>
-<div class="row2">
-<div class="cap"><img class="shot w800" src="assets/step7-ball.jpg" alt="一顆搓好的綠色圓球,旁邊的尺顯示約一公分"><h3>① 搓成圓球,約一公分</h3></div>
-<div class="cap"><img class="shot w800" src="assets/step7-oval.jpg" alt="六顆搓成橢圓形的綠色油土"><h3>② 每顆搓揉至橢圓狀</h3></div>
+<figure class="frame"><img src="assets/step1.jpg" alt="紙卡上印有扇形圖樣,沿黑線剪下" style="width:900px;height:506px"><figcaption>fig. 01 — 剪下扇形</figcaption></figure>
 </div>
-</section>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-flake"/></svg>樹身</span><span>05 / 17</span></div></section>
 
-<section class="sl dark step" data-video="1" data-notes="這是最關鍵的一步。播放影片給大家看:把橢圓油土放在紙上,手指壓住往前推,一端圓、一端尖,就是一片葉子。可以讓大家現場練習一兩片再繼續。">
-<div class="txt"><p class="badge">步驟 9</p><h2>葉子示範</h2><p class="lead">橢圓油土放在紙上,用手指往前壓平,推出葉尖。</p><p class="tip">請看影片示範,一片一片慢慢做。</p></div>
-<div class="vid"><video id="leafvid" src="assets/step8.mp4" poster="assets/step8-poster.jpg" muted loop playsinline controls preload="auto"></video></div>
-</section>
-
-<section class="sl light step" data-notes="這就是葉子的成品。請大家照這個樣子,一次做出足夠貼滿一棵樹的葉子數量。">
-<div class="txt"><p class="badge">步驟 9</p><h2>葉子成品</h2><p class="lead">一端圓潤、一端微尖,中間略微凹下。</p><p class="tip">一棵樹需要很多片葉子,一次多做一些。</p></div>
-<img class="shot w1000" src="assets/step8-leaf.jpg" alt="做好的綠色油土葉子成品">
-</section>
-
-<section class="sl light step" data-notes="葉子從最下面一圈開始,用白膠或手壓的方式黏在圓錐上,葉尖朝下,一片挨著一片繞一圈,再往上一層。">
-<div class="txt"><p class="badge">步驟 10</p><h2>把葉子黏上去</h2><p class="lead">從最下面一圈開始,葉尖朝下,一片一片貼上圓錐。</p><p class="tip">每一片挨著前一片,繞完一圈再往上貼下一層。</p></div>
-<img class="shot" style="width:618px;height:824px" src="assets/step9.jpg" alt="圓錐底部一圈已貼上綠色葉子的示範">
-</section>
-
-<section class="sl dark" data-notes="葉子從最下面一圈開始貼,每一層蓋住上一層的邊緣,慢慢往上。貼完再加彩色圓珠,最後把黃色星星放在頂端。">
-<div><p class="eyebrow">最後一步</p><h2>組裝與裝飾</h2></div>
-<div class="grid3">
-<div class="card"><p class="n">① 貼葉子</p><h3>由下往上</h3><p class="d">葉尖朝下,一層一層交疊貼在圓錐上。</p></div>
-<div class="card"><p class="n">② 點綴</p><h3>彩色小圓珠</h3><p class="d">把圓珠壓在葉子之間,位置自由發揮。</p></div>
-<div class="card"><p class="n">③ 頂端</p><h3>黃色星星</h3><p class="d">用黃色土捏出星星,放在樹頂。</p></div>
+<section class="sl" data-bg="red" data-notes="把扇形捲成圓錐。注意最尖的地方一定要留一個小洞,等一下牙籤要從這裡穿過。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 02 / 樹身</p>
+<div class="two port">
+<div class="col-txt">
+<span class="bignum">02</span>
+<h2>捲成圓錐狀</h2>
+<p class="lead">把扇形捲起來,做成一個圓錐。</p>
+<p class="note">頂尖要留一個牙籤洞,不要捲到完全封死。</p>
 </div>
-</section>
-
-<section class="sl dark step" data-notes="大家都完成了!請把作品帶回家,也可以和身邊的人互相欣賞。謝謝大家,聖誕快樂!">
-<div class="txt"><p class="eyebrow">完成!</p><h2>聖誕快樂</h2><p class="lead">把你的聖誕樹放在桌上,拍張照片和大家分享吧。</p>
-<p class="merry">願大家平安喜樂</p></div>
-<img class="shot w1000" src="assets/final-group.jpg" alt="四棵完成的聖誕樹並排在桌上">
-</section>
-
-<div id="deco" aria-hidden="true"><div class="snow"><i style="left:3%;animation-delay:0s;animation-duration:12s;width:9px;height:9px"></i><i style="left:10%;animation-delay:4s;animation-duration:14s;width:6px;height:6px"></i><i style="left:18%;animation-delay:7s;animation-duration:11s;width:10px;height:10px"></i><i style="left:26%;animation-delay:2s;animation-duration:15s;width:7px;height:7px"></i><i style="left:34%;animation-delay:5s;animation-duration:13s;width:9px;height:9px"></i><i style="left:43%;animation-delay:8s;animation-duration:12s;width:6px;height:6px"></i><i style="left:51%;animation-delay:1s;animation-duration:16s;width:10px;height:10px"></i><i style="left:59%;animation-delay:6s;animation-duration:13s;width:7px;height:7px"></i><i style="left:67%;animation-delay:9s;animation-duration:14s;width:11px;height:11px"></i><i style="left:75%;animation-delay:3s;animation-duration:12s;width:7px;height:7px"></i><i style="left:83%;animation-delay:6s;animation-duration:15s;width:9px;height:9px"></i><i style="left:91%;animation-delay:2s;animation-duration:13s;width:6px;height:6px"></i><i style="left:97%;animation-delay:8s;animation-duration:14s;width:8px;height:8px"></i><i style="left:22%;animation-delay:11s;animation-duration:16s;width:6px;height:6px"></i><i style="left:47%;animation-delay:12s;animation-duration:13s;width:8px;height:8px"></i><i style="left:71%;animation-delay:10s;animation-duration:15s;width:7px;height:7px"></i><i style="left:87%;animation-delay:13s;animation-duration:12s;width:9px;height:9px"></i><i style="left:6%;animation-delay:14s;animation-duration:15s;width:7px;height:7px"></i></div><svg class="lights" viewBox="0 0 1920 120"><path d="M0,40 Q-40,80 10,46 Q60,40 110,72 Q160,80 210,46 Q260,40 310,72 Q360,80 410,46 Q460,40 510,72 Q560,80 610,46 Q660,40 710,72 Q760,80 810,46 Q860,40 910,72 Q960,80 1010,46 Q1060,40 1110,72 Q1160,80 1210,46 Q1260,40 1310,72 Q1360,80 1410,46 Q1460,40 1510,72 Q1560,80 1610,46 Q1660,40 1710,72 Q1760,80 1810,46 Q1860,40 1910,72" fill="none" stroke="#2B3A2F" stroke-width="4"/><rect x="4" y="42" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="10" cy="64" r="13" fill="#E9483B" style="animation-delay:0.0s"/><rect x="104" y="68" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="110" cy="90" r="13" fill="#F4C542" style="animation-delay:0.35s"/><rect x="204" y="42" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="210" cy="64" r="13" fill="#4FB3E8" style="animation-delay:0.7s"/><rect x="304" y="68" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="310" cy="90" r="13" fill="#7BD389" style="animation-delay:1.0499999999999998s"/><rect x="404" y="42" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="410" cy="64" r="13" fill="#F48FB1" style="animation-delay:1.4s"/><rect x="504" y="68" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="510" cy="90" r="13" fill="#E9483B" style="animation-delay:0.0s"/><rect x="604" y="42" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="610" cy="64" r="13" fill="#F4C542" style="animation-delay:0.35s"/><rect x="704" y="68" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="710" cy="90" r="13" fill="#4FB3E8" style="animation-delay:0.7s"/><rect x="804" y="42" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="810" cy="64" r="13" fill="#7BD389" style="animation-delay:1.0499999999999998s"/><rect x="904" y="68" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="910" cy="90" r="13" fill="#F48FB1" style="animation-delay:1.4s"/><rect x="1004" y="42" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="1010" cy="64" r="13" fill="#E9483B" style="animation-delay:0.0s"/><rect x="1104" y="68" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="1110" cy="90" r="13" fill="#F4C542" style="animation-delay:0.35s"/><rect x="1204" y="42" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="1210" cy="64" r="13" fill="#4FB3E8" style="animation-delay:0.7s"/><rect x="1304" y="68" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="1310" cy="90" r="13" fill="#7BD389" style="animation-delay:1.0499999999999998s"/><rect x="1404" y="42" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="1410" cy="64" r="13" fill="#F48FB1" style="animation-delay:1.4s"/><rect x="1504" y="68" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="1510" cy="90" r="13" fill="#E9483B" style="animation-delay:0.0s"/><rect x="1604" y="42" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="1610" cy="64" r="13" fill="#F4C542" style="animation-delay:0.35s"/><rect x="1704" y="68" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="1710" cy="90" r="13" fill="#4FB3E8" style="animation-delay:0.7s"/><rect x="1804" y="42" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="1810" cy="64" r="13" fill="#7BD389" style="animation-delay:1.0499999999999998s"/><rect x="1904" y="68" width="12" height="10" rx="2" fill="#2B2B2B"/><circle cx="1910" cy="90" r="13" fill="#F48FB1" style="animation-delay:1.4s"/></svg></div>
+<figure class="frame"><img src="assets/step2.jpg" alt="雙手把扇形紙卡捲成圓錐" style="width:360px;height:640px"><figcaption>fig. 02 — 捲成圓錐狀</figcaption></figure>
 </div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-candy"/></svg>樹身</span><span>06 / 17</span></div></section>
+
+<section class="sl" data-bg="red" data-notes="確定圓錐的大小之後,用膠帶沿著接縫貼好。再檢查一次,頂點的小洞還在不在。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 03 / 樹身</p>
+<div class="two port">
+<div class="col-txt">
+<span class="bignum">03</span>
+<h2>調整大小,用膠帶黏好</h2>
+<p class="lead">調整到合適的大小後,用膠帶把圓錐黏牢。</p>
+<p class="note">頂點預留一個小洞,給牙籤穿過。</p>
+</div>
+<figure class="frame"><img src="assets/step3.jpg" alt="用膠帶黏好的圓錐,頂點留有小洞" style="width:360px;height:640px"><figcaption>fig. 03 — 調整大小,用膠帶黏好</figcaption></figure>
+</div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-stocking"/></svg>樹身</span><span>07 / 17</span></div></section>
+
+<section class="sl" data-bg="red" data-notes="圓錐黏好之後,取一小塊黏土揉軟,塞進圓錐體裡面,讓圓錐可以站穩、也有重量。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 04 / 樹身</p>
+<div class="two port">
+<div class="col-txt">
+<span class="bignum">04</span>
+<h2>黏土揉軟,塞入圓錐</h2>
+<p class="lead">取一塊黏土揉軟,塞入圓錐體中。</p>
+<p class="note">塞緊一點,圓錐才不會晃動。</p>
+</div>
+<figure class="frame"><img src="assets/step3-1.jpg" alt="取一塊黏土揉軟塞入圓錐體中" style="width:360px;height:640px"><figcaption>fig. 04 — 黏土揉軟,塞入圓錐</figcaption></figure>
+</div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-candle"/></svg>樹身</span><span>08 / 17</span></div></section>
+
+<section class="sl" data-bg="red" data-notes="咖啡色油土一定要先揉軟,才好塞進底座。塞滿之後,把牙籤直直插在中間。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 05 / 樹身</p>
+<div class="two port">
+<div class="col-txt">
+<span class="bignum">05</span>
+<h2>咖啡色油土塞進底座</h2>
+<p class="lead">先把咖啡色油土揉軟,再塞進底座。</p>
+<p class="note">支架是聖誕樹的樹幹。</p>
+</div>
+<figure class="frame"><img src="assets/step4.jpg" alt="底座中塞入咖啡色油土並插上支架" style="width:360px;height:640px"><figcaption>fig. 05 — 咖啡色油土塞進底座</figcaption></figure>
+</div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-ornament"/></svg>樹身</span><span>09 / 17</span></div></section>
+
+<section class="sl" data-bg="green" data-notes="接下來要做葉子。先把綠色油土搓成長條,長度大約像照片裡這樣,粗細要均勻。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 06 / 葉子</p>
+<div class="two land">
+<div class="col-txt">
+<span class="bignum">06</span>
+<h2>搓成長條狀</h2>
+<p class="lead">把綠色油土搓成一條長長的圓條。</p>
+<p class="note">粗細盡量均勻,下一步才好切成一樣大。</p>
+</div>
+<figure class="frame"><img src="assets/step5.jpg" alt="手旁邊放著搓成長條的綠色油土" style="width:900px;height:506px"><figcaption>fig. 06 — 搓成長條狀</figcaption></figure>
+</div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg>葉子</span><span>10 / 17</span></div></section>
+
+<section class="sl" data-bg="green" data-notes="用手或工具把長條切成小塊,盡量切得一樣大。一棵樹需要很多片葉子,可以一次多切一些。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 07 / 葉子</p>
+<div class="two land">
+<div class="col-txt">
+<span class="bignum">07</span>
+<h2>大小切割至均等</h2>
+<p class="lead">把長條切成一小塊一小塊。</p>
+<p class="note">每一塊大小一樣,葉子才會整齊好看。</p>
+</div>
+<figure class="frame"><img src="assets/step6.jpg" alt="長條油土旁邊切好的六小塊綠色油土" style="width:900px;height:506px"><figcaption>fig. 07 — 大小切割至均等</figcaption></figure>
+</div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>葉子</span><span>11 / 17</span></div></section>
+
+<section class="sl" data-bg="green" data-notes="每一小塊先搓成約一公分的圓球,再輕輕搓長,變成橢圓形。每顆大小盡量一致。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 08 / 葉子</p>
+<div class="head-row"><span class="bignum sm">08</span><h2>先搓圓球,再搓成橢圓</h2></div>
+<div class="pair">
+<figure class="frame"><img src="assets/step7-ball.jpg" alt="一顆搓好的綠色圓球,旁邊的尺顯示約一公分" style="width:720px;height:405px"><figcaption>① 搓成圓球,約一公分</figcaption></figure>
+<figure class="frame off"><img src="assets/step7-oval.jpg" alt="六顆搓成橢圓形的綠色油土" style="width:720px;height:405px"><figcaption>② 每顆搓揉至橢圓狀</figcaption></figure>
+</div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>葉子</span><span>12 / 17</span></div></section>
+
+<section class="sl" data-bg="green" data-video="1" data-notes="這是最關鍵的一步。播放影片給大家看:把橢圓油土放在紙上,手指壓住往前推,一端圓、一端尖,就是一片葉子。可以讓大家現場練習一兩片再繼續。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 09 / 葉子</p>
+<div class="two land">
+<div class="col-txt">
+<span class="bignum">09</span>
+<h2>葉子示範</h2>
+<p class="lead">橢圓油土放在紙上,用手指往前壓平,推出葉尖。</p>
+<p class="note">請看影片示範,一片一片慢慢做。</p>
+</div>
+<figure class="frame"><video id="leafvid" src="assets/step8.mp4" poster="assets/step8-poster.jpg" muted loop playsinline controls preload="auto" style="width:900px;height:506px"></video><figcaption>video — 用手指往前推,壓出一片葉子</figcaption></figure>
+</div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>葉子</span><span>13 / 17</span></div></section>
+
+<section class="sl" data-bg="red" data-notes="這就是葉子的成品。請大家照這個樣子,一次做出足夠貼滿一棵樹的葉子數量。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 09 / 葉子</p>
+<div class="two land">
+<div class="col-txt">
+<span class="bignum">09</span>
+<h2>葉子成品</h2>
+<p class="lead">一端圓潤、一端微尖,中間略微凹下。</p>
+<p class="note">一棵樹需要很多片葉子,一次多做一些。</p>
+</div>
+<figure class="frame"><img src="assets/step8-leaf.jpg" alt="做好的綠色油土葉子成品" style="width:900px;height:506px"><figcaption>fig. 09b — 葉子成品</figcaption></figure>
+</div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-candy"/></svg>葉子</span><span>14 / 17</span></div></section>
+
+<section class="sl" data-bg="red" data-notes="葉子從最下面一圈開始,用白膠或手壓的方式黏在圓錐上,葉尖朝下,一片挨著一片繞一圈,再往上一層。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 10 / 完成</p>
+<div class="two port">
+<div class="col-txt">
+<span class="bignum">10</span>
+<h2>把葉子黏上去</h2>
+<p class="lead">從最下面一圈開始,葉尖朝下,一片一片貼上圓錐。</p>
+<p class="note">每一片挨著前一片,繞完一圈再往上貼下一層。</p>
+</div>
+<figure class="frame"><img src="assets/step9.jpg" alt="圓錐底部一圈已貼上綠色葉子的示範" style="width:480px;height:640px"><figcaption>fig. 10 — 把葉子黏上去</figcaption></figure>
+</div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-stocking"/></svg>完成</span><span>15 / 17</span></div></section>
+
+<section class="sl" data-bg="green" data-notes="葉子從最下面一圈開始貼,每一層蓋住上一層的邊緣,慢慢往上。貼完再加彩色圓珠,最後把黃色星星放在頂端。">
+<p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>最後一步 / FINISHING</p>
+<h2 class="top">組裝與裝飾</h2>
+<div class="acols"><div class="acol"><svg class="aic" aria-hidden="true"><use href="#i-tree"/></svg><p class="mono acc">① 貼葉子</p><h3>由下往上</h3><p>葉尖朝下,一層一層交疊貼在圓錐上。</p></div><div class="acol"><svg class="aic" aria-hidden="true"><use href="#i-ornament"/></svg><p class="mono acc">② 點綴</p><h3>彩色小圓珠</h3><p>把圓珠壓在葉子之間,位置自由發揮。</p></div><div class="acol"><svg class="aic" aria-hidden="true"><use href="#i-star"/></svg><p class="mono acc">③ 頂端</p><h3>黃色星星</h3><p>用黃色土捏出星星,放在樹頂。</p></div></div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-ornament"/></svg>FINISHING</span><span>16 / 17</span></div></section>
+
+<section class="sl" data-bg="green" data-mob="left" data-notes="大家都完成了!請把作品帶回家,也可以和身邊的人互相欣賞。謝謝大家,聖誕快樂!">
+<svg class="wreath w-close" viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="244.0" cy="150.0" rx="22" ry="9" fill="#7F9670" transform="rotate(65 244.0 150.0)"/><ellipse cx="255.3" cy="174.0" rx="22" ry="9" fill="#5E7A55" transform="rotate(128 255.3 174.0)"/><ellipse cx="234.7" cy="190.8" rx="22" ry="9" fill="#5E7A55" transform="rotate(91 234.7 190.8)"/><ellipse cx="234.4" cy="217.3" rx="22" ry="9" fill="#7F9670" transform="rotate(154 234.4 217.3)"/><ellipse cx="208.6" cy="223.5" rx="22" ry="9" fill="#5E7A55" transform="rotate(116 208.6 223.5)"/><ellipse cx="196.9" cy="247.3" rx="22" ry="9" fill="#5E7A55" transform="rotate(179 196.9 247.3)"/><ellipse cx="170.9" cy="241.6" rx="22" ry="9" fill="#7F9670" transform="rotate(142 170.9 241.6)"/><ellipse cx="150.0" cy="258.0" rx="22" ry="9" fill="#5E7A55" transform="rotate(205 150.0 258.0)"/><ellipse cx="129.1" cy="241.6" rx="22" ry="9" fill="#5E7A55" transform="rotate(168 129.1 241.6)"/><ellipse cx="103.1" cy="247.3" rx="22" ry="9" fill="#7F9670" transform="rotate(231 103.1 247.3)"/><ellipse cx="91.4" cy="223.5" rx="22" ry="9" fill="#5E7A55" transform="rotate(194 91.4 223.5)"/><ellipse cx="65.6" cy="217.3" rx="22" ry="9" fill="#5E7A55" transform="rotate(256 65.6 217.3)"/><ellipse cx="65.3" cy="190.8" rx="22" ry="9" fill="#7F9670" transform="rotate(219 65.3 190.8)"/><ellipse cx="44.7" cy="174.0" rx="22" ry="9" fill="#5E7A55" transform="rotate(282 44.7 174.0)"/><ellipse cx="56.0" cy="150.0" rx="22" ry="9" fill="#5E7A55" transform="rotate(245 56.0 150.0)"/><ellipse cx="44.7" cy="126.0" rx="22" ry="9" fill="#7F9670" transform="rotate(308 44.7 126.0)"/><ellipse cx="65.3" cy="109.2" rx="22" ry="9" fill="#5E7A55" transform="rotate(271 65.3 109.2)"/><ellipse cx="65.6" cy="82.7" rx="22" ry="9" fill="#5E7A55" transform="rotate(334 65.6 82.7)"/><ellipse cx="91.4" cy="76.5" rx="22" ry="9" fill="#7F9670" transform="rotate(296 91.4 76.5)"/><ellipse cx="103.1" cy="52.7" rx="22" ry="9" fill="#5E7A55" transform="rotate(359 103.1 52.7)"/><ellipse cx="129.1" cy="58.4" rx="22" ry="9" fill="#5E7A55" transform="rotate(322 129.1 58.4)"/><ellipse cx="150.0" cy="42.0" rx="22" ry="9" fill="#7F9670" transform="rotate(385 150.0 42.0)"/><ellipse cx="170.9" cy="58.4" rx="22" ry="9" fill="#5E7A55" transform="rotate(348 170.9 58.4)"/><ellipse cx="196.9" cy="52.7" rx="22" ry="9" fill="#5E7A55" transform="rotate(411 196.9 52.7)"/><ellipse cx="208.6" cy="76.5" rx="22" ry="9" fill="#7F9670" transform="rotate(374 208.6 76.5)"/><ellipse cx="234.4" cy="82.7" rx="22" ry="9" fill="#5E7A55" transform="rotate(436 234.4 82.7)"/><ellipse cx="234.7" cy="109.2" rx="22" ry="9" fill="#5E7A55" transform="rotate(399 234.7 109.2)"/><ellipse cx="255.3" cy="126.0" rx="22" ry="9" fill="#7F9670" transform="rotate(462 255.3 126.0)"/><circle cx="247.7" cy="185.6" r="7" fill="#9B2D30"/><circle cx="176.9" cy="250.5" r="7" fill="#9B2D30"/><circle cx="83.2" cy="229.7" r="7" fill="#9B2D30"/><circle cx="52.3" cy="114.4" r="7" fill="#9B2D30"/><circle cx="123.1" cy="49.5" r="7" fill="#9B2D30"/><circle cx="229.7" cy="83.2" r="7" fill="#9B2D30"/><path d="M150 236 l-40 -18 4 34z M150 236 l40 -18 -4 34z" fill="#9B2D30"/><path d="M146 240 l-16 50 M154 240 l16 50" stroke="#9B2D30" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="236" r="9" fill="#7A2326"/></svg>
+<div class="glow g-close"></div>
+<img class="edge-right half" src="assets/final-group.jpg" alt="四棵完成的聖誕樹並排在桌上">
+<div class="close-txt">
+<p class="mono"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>完成! / FIN</p>
+<h1 class="c">聖誕快樂</h1>
+<p class="lead">把你的聖誕樹放在桌上,拍張照片和大家分享吧。</p>
+<p class="peace">願大家平安喜樂</p>
+</div>
+<div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg>FIN</span><span>17 / 17</span></div></section>
+
+<script>
+(function(){var d=document.getElementById('deco2');
+function upd(){var on=document.querySelector('section.sl.on');var c=(on&&on.getAttribute('data-mob')==='left')?'left':'';if(d.className!==c)d.className=c;var st=document.getElementById('stage');var b=on?on.getAttribute('data-bg'):'';if(st.getAttribute('data-bg')!==b)st.setAttribute('data-bg',b);}
+var mo=new MutationObserver(upd);[].forEach.call(document.querySelectorAll('section.sl'),function(s){mo.observe(s,{attributes:true,attributeFilter:['class']})});upd();})();
+</script></div>
 
 <div id="notes"></div>
 <div id="help">← → 換頁 ・ F 全螢幕 ・ N 講稿 ・ 空白鍵 下一頁</div>
