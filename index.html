@@ -152,6 +152,16 @@ section[data-mob="left"] .foot{right:auto;width:820px}
 #lights2 path,#mobile line{stroke:rgba(255,246,230,.55)}
 .edge-right{border-left:6px solid #D4A62A}
 .holly .lf{fill:#8DB27E}
+.two.s5{gap:56px}
+.two.s5 .col-txt{gap:22px}
+.two.s5 .bignum{font-size:110px}
+.then{margin-top:10px;border-top:1px solid var(--rule);padding-top:22px;display:flex;flex-direction:column;gap:10px}
+.then .acc{color:var(--acc)}
+.then p:last-child{margin:0;font-size:30px;line-height:1.6;color:var(--ink)}
+.frame.diag{background:#FBFAF7}
+.frame.diag .mount{display:block;width:360px;height:600px}
+.frame.diag figcaption{margin-top:62px}
+.then b{color:var(--acc);font-weight:500}
 
 /* controls */
 #bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.55);color:#fff;padding:6px 10px;border-radius:999px;font:500 15px/1 system-ui,'Microsoft JhengHei',sans-serif;opacity:0;transition:opacity .25s;z-index:10}
@@ -275,15 +285,41 @@ body.ui #help{opacity:.9}
 </div>
 <div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-candle"/></svg>樹身</span><span>08 / 17</span></div></section>
 
-<section class="sl" data-bg="red" data-notes="咖啡色油土一定要先揉軟,才好塞進底座。塞滿之後,把牙籤直直插在中間。">
+<section class="sl" data-bg="red" data-notes="咖啡色油土一定要先揉軟,才好塞進底座。支架是聖誕樹的樹幹。接著把剛剛做好的圓錐拿起來,開口朝下,對準支架慢慢往下套,讓支架插進圓錐裡的黏土。插到穩固、不會晃動就好,不要壓到底。圓錐頂端的小洞,之後要插牙籤來固定黃色星星。">
 <p class="label"><svg class="holly" viewBox="0 0 40 28" aria-hidden="true"><path class="lf" d="M20 18 C14 10 6 12 2 6 C6 6 8 3 10 1 C12 6 17 8 20 18Z"/><path class="lf" d="M20 18 C26 10 34 12 38 6 C34 6 32 3 30 1 C28 6 23 8 20 18Z"/><circle class="b" cx="17" cy="20" r="4"/><circle class="b" cx="23.5" cy="20.5" r="4"/><circle class="b" cx="20" cy="25" r="3.4"/></svg>STEP 05 / 樹身</p>
-<div class="two port">
+<div class="two port s5">
 <div class="col-txt">
 <span class="bignum">05</span>
 <h2>咖啡色油土塞進底座</h2>
 <p class="lead">先把咖啡色油土揉軟,再塞進底座。</p>
 <p class="note">支架是聖誕樹的樹幹。</p>
+<div class="then"><p class="mono acc">THEN / 接著</p><h3>把圓錐套上支架</h3><p>圓錐開口朝下,對準支架往下套,插進圓錐裡的黏土,<b>穩固就好,不要壓到底</b>。頂端小洞之後要插牙籤固定星星。</p></div>
 </div>
+<figure class="frame diag"><svg class="mount" viewBox="0 0 360 600" role="img" aria-label="示意圖:圓錐開口朝下對準支架往下套,套到穩固即可,不壓到底座;底座是圓盤在下、圓柱在上">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D4A62A"/></marker></defs>
+<!-- base: disc at bottom -->
+<ellipse cx="180" cy="552" rx="150" ry="26" fill="#8E4524"/>
+<rect x="30" y="538" width="300" height="14" fill="#8E4524"/>
+<ellipse cx="180" cy="538" rx="150" ry="26" fill="#B9653A"/>
+<!-- cylinder standing on the disc -->
+<ellipse cx="180" cy="538" rx="52" ry="11" fill="#7A3A1E"/>
+<rect x="128" y="460" width="104" height="78" fill="#A0522D"/>
+<ellipse cx="180" cy="460" rx="52" ry="11" fill="#C47A4F"/>
+<!-- stick -->
+<rect x="174" y="290" width="12" height="172" rx="3" fill="#8A4B2A"/>
+<!-- final position (dashed): cone only goes in until firm, stick still visible below -->
+<path d="M180 215 L255 385 L105 385 Z" fill="none" stroke="#6E8A4E" stroke-width="2.5" stroke-dasharray="9 8"/>
+<ellipse cx="180" cy="385" rx="75" ry="13" fill="none" stroke="#6E8A4E" stroke-width="2" stroke-dasharray="9 8"/>
+<!-- moving cone -->
+<path d="M180 20 L255 180 L105 180 Z" fill="#C9D9A8" stroke="#6E8A4E" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="180" cy="180" rx="75" ry="13" fill="#AFC48A" stroke="#6E8A4E" stroke-width="3"/>
+<line x1="306" y1="70" x2="306" y2="300" stroke="#D4A62A" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
+<!-- gap marker -->
+<line x1="88" y1="392" x2="88" y2="452" stroke="#9A9690" stroke-width="1.5"/>
+<line x1="80" y1="392" x2="96" y2="392" stroke="#9A9690" stroke-width="1.5"/><line x1="80" y1="452" x2="96" y2="452" stroke="#9A9690" stroke-width="1.5"/>
+<text x="74" y="418" font-size="20" fill="#6B6B6B" text-anchor="end" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">不壓</text>
+<text x="74" y="442" font-size="20" fill="#6B6B6B" text-anchor="end" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">到底</text>
+</svg><figcaption>圖解 — 圓錐套上支架</figcaption></figure>
 <figure class="frame"><img src="assets/step4.jpg" alt="底座中塞入咖啡色油土並插上支架" style="width:360px;height:640px"><figcaption>fig. 05 — 咖啡色油土塞進底座</figcaption></figure>
 </div>
 <div class="foot"><span>HBC CHRISTMAS WORKSHOP · 2026</span><span class="fmid"><svg class="ic" aria-hidden="true"><use href="#i-ornament"/></svg>樹身</span><span>09 / 17</span></div></section>
